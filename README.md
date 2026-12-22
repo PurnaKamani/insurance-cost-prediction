@@ -2,7 +2,7 @@
 
 A machine learning web application that predicts annual medical insurance charges based on personal and health attributes, powered by a **Gradient Boosting Regressor** ($R^2 = 0.8682$).
 
-**Live Demo:** [Add Your Deployed Link Here](https://medical-insurance-cost-predictor-1h4x.onrender.com)
+**Live Demo:** [Medical Insurance Cost Predictor](https://medical-insurance-cost-predictor-1h4x.onrender.com)
 
 ## Project Overview
 This project explores how demographic and lifestyle factors influence medical insurance costs, trains and compares multiple regression models, and deploys the best-performing model with an interactive web interface.
