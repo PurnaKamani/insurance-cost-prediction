@@ -1,64 +1,43 @@
 # Medical Insurance Cost Predictor
 
-A single-deployable full-stack web application that serves a **React + Vite + Tailwind + Three.js** frontend and a **FastAPI** inference API from one container and one URL.
+A machine learning web application that predicts annual medical insurance charges based on personal and health attributes, powered by a **Gradient Boosting Regressor** ($R^2 = 0.8682$).
 
-## Model & Preprocessing Pipeline
+**Live Demo:** [Add Your Deployed Link Here](https://your-app-link.com)
 
-- **Model**: `insurance_model.pkl` (`GradientBoostingRegressor`, `R² = 0.8682`, `MAE = 2586.96`, `RMSE = 4735.49`)
-- **Scaler**: `scaler.pkl` (`StandardScaler` fit on `['age', 'bmi', 'children']`)
-- **Feature Vector Order** (`insurance_model.feature_names_in_`):
-  `['age', 'is_female', 'bmi', 'children', 'is_smoker', 'region_southeast', 'bmi_category_Obese']`
+## Project Overview
+This project explores how demographic and lifestyle factors influence medical insurance costs, trains and compares multiple regression models, and deploys the best-performing model with an interactive web interface.
 
-In `POST /api/predict`, raw user inputs (`age`, `sex`, `bmi`, `children`, `smoker`, `region`) are validated, `['age', 'bmi', 'children']` are standardized via `scaler.transform()`, categorical/BMI flags are encoded (`bmi_category_Obese = 1 if bmi > 29.9 else 0`), and the resulting vector is scored by `insurance_model.predict()`.
+## Dataset
+- **Source:** Medical Cost Personal Dataset (`insurance.csv`)
+- **Size:** 1,337 rows (after cleaning/deduplication)
+- **Target Variable:** `charges` (annual individual medical costs billed by health insurance)
+- **Features (7 engineered/selected columns):**
+  - `age` — Age of the primary beneficiary
+  - `sex` — Gender (encoded)
+  - `bmi` — Body Mass Index
+  - `children` — Number of dependents covered
+  - `smoker` — Smoking status (encoded)
+  - `region` — Residential area in the US (encoded)
+
+## Model Comparison
+
+| Model | $R^2$ Score | MAE | RMSE |
+| :--- | :---: | :---: | :---: |
+| **Gradient Boosting** | **0.8682** | **2586.96** | **4735.49** |
+| Random Forest | 0.8512 | 2733.05 | 5030.21 |
+| Lasso | 0.7737 | 4289.72 | 6204.49 |
+| Linear Regression | 0.7737 | 4290.30 | 6203.93 |
+| Ridge | 0.7728 | 4295.17 | 6217.26 |
+| Decision Tree | 0.7052 | 3494.43 | 7080.83 |
 
 ## Project Structure
+- `insurance_model.ipynb` — EDA, preprocessing, model training, comparison, and export
+- `insurance_model.pkl` — Saved Gradient Boosting model (`joblib`)
+- `backend/` — FastAPI server serving predictions
+- `frontend/` — React + Tailwind + Three.js web interface
 
-```text
-.
-├── main.py                  # FastAPI API + static SPA server
-├── requirements.txt         # Python dependencies (pinned scikit-learn==1.6.1)
-├── insurance_model.pkl      # Trained GradientBoostingRegressor
-├── scaler.pkl               # Fitted StandardScaler
-├── Dockerfile               # Multi-stage Node + Python production build
-├── render.yaml              # Render Blueprint configuration
-└── frontend/                # React + Vite + Tailwind + Framer Motion + Three.js
-```
-
-## Local Development & Production Test
-
-### Build Frontend & Run Single Service Locally
-
-```bash
-cd frontend
-npm install
-npm run build
-cd ..
-uvicorn main:app --host 0.0.0.0 --port 8000
-```
-
-Then open `http://localhost:8000`.
-
-### Frontend Hot-Reload Dev Mode (Optional)
-
-Run FastAPI on port `8000` and Vite dev server on port `5173` (Vite proxies `/api/*` to `127.0.0.1:8000`):
-
-```bash
-uvicorn main:app --reload --port 8000
-cd frontend && npm run dev
-```
-
-## Deploy as a Single Service
-
-### Option 1: Render (Blueprint / Docker)
-
-1. Push this repository to GitHub or GitLab.
-2. In the Render dashboard, click **New + → Blueprint** (or **New + → Web Service**).
-3. Connect your repository. Render will automatically detect `render.yaml` and `Dockerfile`.
-4. Click **Apply** / **Create Web Service**. Render builds the React frontend and FastAPI backend in one container and exposes a single live URL.
-
-### Option 2: Railway (Dockerfile)
-
-1. Push this repository to GitHub.
-2. In Railway, click **New Project → Deploy from GitHub repo** and select this repository.
-3. Railway automatically detects the root `Dockerfile` and injects `PORT`.
-4. Once deployed, generate a public domain under **Settings → Networking**.
+## Run Locally
+1. Clone the repository:
+   ```bash
+   git clone <your-repo-url>
+   cd <your-repo-folder>
