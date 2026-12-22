@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    background-color: #f7f5f0;
+    color: #141413;
+  }
+}
+
+/* Custom minimal range slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: #d8d4ca;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #146b4f;
+  border: 2px solid #f7f5f0;
+  box-shadow: 0 1px 3px rgba(20, 20, 19, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #146b4f;
+  border: 2px solid #f7f5f0;
+  box-shadow: 0 1px 3px rgba(20, 20, 19, 0.25);
+  cursor: pointer;
+}
